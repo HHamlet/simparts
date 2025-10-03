@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit' if warehouse else 'Add' }} Warehouse - Auto Parts Inventory{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="/warehouses">Warehouses</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ 'Edit' if warehouse else 'Add' }} Warehouse</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-{{ 'edit' if warehouse else 'plus' }} me-2"></i>
+                        {{ 'Edit' if warehouse else 'Add New' }} Warehouse
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{{ form_action }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Warehouse Name *</label>
+                                <input type="text" class="form-control" id="name" name="name"
+                                       value="{{ warehouse.name if warehouse else '' }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Location *</label>
+                                <input type="text" class="form-control" id="location" name="location"
+                                       value="{{ warehouse.location if warehouse else '' }}" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/warehouses" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>{{ 'Update' if warehouse else 'Create' }} Warehouse
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Warehouse Guidelines</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li><strong>Name</strong> should be unique</li>
+                        <li><strong>Location</strong> used to organize delivery zones</li>
+                        <li>Keep <strong>names</strong> and <strong>locations</strong> clear and distinct</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
